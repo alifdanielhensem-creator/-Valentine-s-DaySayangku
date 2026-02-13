@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Valentine Day Shafiera Elyanaku ❤️</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Montserrat:wght@300;600&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --accent: #ff0055;
+            --gold: #ffd700;
+            --dark: #0a0a0a;
+            --glass: rgba(255, 255, 255, 0.1);
+            --glow: rgba(255, 0, 85, 0.5);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background-color: var(--dark);
+            color: white;
+            font-family: 'Montserrat', sans-serif;
+            overflow: hidden;
+            height: 100vh;
+            cursor: crosshair;
+        }
+
+        /* --- LOADING SCREEN --- */
+        #loader {
+            position: fixed; inset: 0;
+            background: radial-gradient(circle, #1a0008 0%, #000 100%);
+            z-index: 1000;
+            display: flex; flex-direction: column; justify-content: center; align-items: center;
+            transition: opacity 1s ease-out, visibility 1s;
+        }
+
+        .heart-loader {
+            position: relative; width: 100px; height: 100px;
+            background: var(--accent);
+            transform: rotate(-45deg);
+            animation: pulse 1.2s infinite;
+            box-shadow: 0 0 50px var(--accent);
+        }
+
+        .heart-loader::before, .heart-loader::after {
+            content: ''; position: absolute; width: 100px; height: 100px;
+            background: var(--accent); border-radius: 50%;
+        }
+        .heart-loader::before { top: -50px; left: 0; }
+        .heart-loader::after { left: 50px; top: 0; }
+
+        @keyframes pulse {
+            0%, 100% { transform: rotate(-45deg) scale(1); }
+            50% { transform: rotate(-45deg) scale(1.3); }
+        }
+
+        /* --- ERROR INTERFACE --- */
+        #error-overlay {
+            position: fixed; inset: 0;
+            background: rgba(40, 0, 5, 0.95);
+            z-index: 2000;
+            display: none;
+            flex-direction: column; justify-content: center; align-items: center;
+            text-align: center; padding: 20px;
+            backdrop-filter: blur(10px);
+        }
+
+        .error-box { animation: shake 0.5s infinite; }
+        .error-emoji { font-size: 80px; margin-bottom: 20px; }
+        .error-title { font-family: 'Dancing Script'; font-size: 2.5rem; color: #ff4d4d; margin-bottom: 10px; }
+        .error-msg { font-size: 1.1rem; margin-bottom: 30px; line-height: 1.5; color: #ffcccc; }
+
+        .btn-retry {
+            padding: 12px 30px; border-radius: 30px; border: 2px solid #ff4d4d;
+            background: transparent; color: white; cursor: pointer; font-weight: bold;
+            transition: 0.3s;
+        }
+        .btn-retry:hover { background: #ff4d4d; }
+
+        /* --- MAIN CONTENT --- */
+        #content {
+            opacity: 0; transition: opacity 2s ease-in;
+            height: 100vh; display: flex; justify-content: center; align-items: center;
+            background: linear-gradient(rgba(0,0,0,0.8), rgba(0,0,0,0.8)), 
+                        url('https://images.unsplash.com/photo-1518199266791-5375a83190b7?q=80&w=2070&auto=format&fit=crop');
+            background-size: cover; background-position: center;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(15px); -webkit-backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 30px; padding: 40px 20px; text-align: center;
+            width: 90%; max-width: 500px; min-height: 520px;
+            box-shadow: 0 25px 45px rgba(0,0,0,0.5); position: relative;
+            overflow: hidden;
+        }
+
+        h1 {
+            font-family: 'Dancing Script', cursive; font-size: 2.8rem;
+            background: linear-gradient(to right, #ff0055, #ff8fab);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            margin-bottom: 10px;
+        }
+
+        #userName {
+            background: rgba(255,255,255,0.1); border: 1px solid var(--accent);
+            padding: 12px 15px; border-radius: 20px; color: white;
+            text-align: center; outline: none; width: 85%; margin-top: 20px; margin-bottom: 20px;
+        }
+
+        .btn-ready {
+            padding: 15px 40px; border-radius: 50px; border: none;
+            background: var(--accent); color: white; font-weight: bold;
+            cursor: pointer; box-shadow: 0 10px 20px rgba(255, 0, 85, 0.3);
+            transition: 0.3s;
+        }
+
+        /* --- STEP 3: ENVELOPE ANIMATIONS --- */
+        .mailbox { 
+            display: grid; 
+            grid-template-columns: repeat(2, 1fr); 
+            gap: 20px; 
+            margin-top: 30px;
+            perspective: 1000px;
+        }
+
+        .envelope {
+            background: rgba(255, 255, 255, 0.08);
+            padding: 25px 15px;
+            border-radius: 20px;
+            cursor: pointer;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            animation: entrance 0.8s ease-out backwards;
+        }
+
+        /* Floating effect */
+        .envelope:nth-child(odd) { animation: entrance 0.8s ease-out backwards, float 3s ease-in-out infinite; }
+        .envelope:nth-child(even) { animation: entrance 0.8s ease-out backwards, float 3.5s ease-in-out infinite reverse; }
+
+        /* Delay entrance for each envelope */
+        .envelope:nth-child(1) { animation-delay: 0.1s, 0s; }
+        .envelope:nth-child(2) { animation-delay: 0.2s, 0.2s; }
+        .envelope:nth-child(3) { animation-delay: 0.3s, 0.4s; }
+        .envelope:nth-child(4) { animation-delay: 0.4s, 0.6s; }
+
+        .envelope:hover {
+            background: rgba(255, 0, 85, 0.15);
+            border-color: var(--accent);
+            transform: translateY(-10px) scale(1.05);
+            box-shadow: 0 15px 30px rgba(255, 0, 85, 0.3);
+        }
+
+        .envelope span { font-size: 2.5rem; display: block; margin-bottom: 10px; }
+        .envelope p { font-weight: 600; font-size: 0.9rem; letter-spacing: 1px; color: #ff8fab; }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        @keyframes entrance {
+            from { opacity: 0; transform: translateY(30px) scale(0.8); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        /* --- BACK BUTTON --- */
+        .btn-back {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--accent);
+            color: white;
+            padding: 12px 25px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+            margin-top: 25px;
+            transition: all 0.4s;
+            box-shadow: 0 4px 15px rgba(255, 0, 85, 0.2);
+            display: inline-flex;
+            align-items: center;
+        }
+
+        .btn-back:hover {
+            background: var(--accent);
+            box-shadow: 0 0 25px var(--accent);
+            transform: scale(1.05);
+        }
+
+        /* --- GIFT STYLES --- */
+        #gift { font-size: 80px; cursor: pointer; transition: 0.15s; display: inline-block; }
+        .heart-pop { position: absolute; pointer-events: none; animation: moveUpFade 1s ease-out forwards; z-index: 100; }
+
+        @keyframes moveUpFade {
+            0% { transform: translate(-50%, -50%) scale(0.5); opacity: 1; }
+            100% { transform: translate(-50%, -150px) scale(1.5) rotate(20deg); opacity: 0; }
+        }
+
+        .trail { position: fixed; width: 8px; height: 8px; border-radius: 50%; pointer-events: none; z-index: 9999; }
+        @keyframes shake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-8px); } 75% { transform: translateX(8px); } }
+        @keyframes fall { to { transform: translateY(110vh) rotate(360deg); } }
+    </style>
+</head>
+<body>
+
+    <div id="error-overlay">
+        <div class="error-box">
+            <div class="error-emoji" id="error-emoji">😤</div>
+            <h2 class="error-title" id="error-title">SALAH LA SAYANG NI!</h2>
+            <p class="error-msg" id="error-msg">Ish, sayang tu salah masuk kan kenapa?</p>
+            <button class="btn-retry" onclick="closeError()">Try Lagi Sayang (I love yayang🎁)</button>
+        </div>
+    </div>
+
+    <div id="loader">
+        <div class="heart-loader"></div>
+        <div class="loading-text" style="margin-top: 80px; letter-spacing: 3px;">SAYANG CINTA MANJA ABANG NI...</div>
+    </div>
+
+    <div id="content">
+        <div class="glass-card">
+            
+            <div id="step-1">
+                <h1>Dear, Sayang Abang</h1>
+                <p style="opacity: 0.8; font-size: 0.9rem;">Sila masukkan kata laluan cinta kita tau yayang:</p>
+                <input type="text" id="userName" placeholder="Taip di sini..." autocomplete="off">
+                <br>
+                <button class="btn-ready" onclick="startExperience()">BUKA HATI ABANG</button>
+            </div>
+
+            <div id="step-2" style="display: none; position: relative;">
+                <h2 style="font-size: 1.1rem; margin-bottom: 10px;">Tekan 5x Yayang Abang</h2>
+                <div id="gift-container" style="position: relative; display: inline-block;">
+                    <div id="gift" onclick="tapGift(event)">🎁</div>
+                </div>
+                <div style="width: 80%; height: 6px; background: rgba(255,255,255,0.1); border-radius: 10px; margin: 20px auto;">
+                    <div id="bar" style="height: 100%; width: 0%; background: var(--accent); transition: 0.3s; box-shadow: 0 0 15px var(--accent);"></div>
+                </div>
+                <p id="counter" style="color: var(--gold); font-weight: bold;">0 / 5</p>
+            </div>
+
+            <div id="step-3" style="display: none;">
+                <h2 style="font-family: 'Dancing Script'; font-size: 2.4rem; color: #fff; text-shadow: 0 0 10px var(--glow);">
+                    Pesan Untuk <span class="shaf-name" style="color: var(--accent);"> Sayangku Shafiera</span>
+                </h2>
+                <p style="font-size: 0.8rem; opacity: 0.7; margin-bottom: 10px;">Pilih satu sampul surat, sayang...</p>
+                <div class="mailbox">
+                    <div class="envelope" onclick="openLetter(1)"><span>💌</span><p>MEMORI</p></div>
+                    <div class="envelope" onclick="openLetter(2)"><span>🌹</span><p>JANJI</p></div>
+                    <div class="envelope" onclick="openLetter(3)"><span>✨</span><p>IMPIAN</p></div>
+                    <div class="envelope" onclick="openLetter(4)"><span>💖</span><p>HATI</p></div>
+                </div>
+            </div>
+
+            <div id="letter-display" style="display: none;">
+                <h2 id="letter-title" style="font-family: 'Dancing Script'; color: var(--accent); font-size: 2.2rem;"></h2>
+                <p id="typing" style="margin: 20px 0; font-family: 'Dancing Script'; font-size: 1.4rem; line-height: 1.6; min-height: 120px;"></p>
+                <button class="btn-back" onclick="backToMailbox()">
+                    <span style="margin-right: 10px;">🏠</span> Kembali Ke Hati
+                </button>
+            </div>
+
+        </div>
+    </div>
+
+    <audio id="bgMusic" loop>
+        <source src="https://www.bensound.com/bensound-music/bensound-romantic.mp3" type="audio/mp3">
+    </audio>
+
+    <script>
+        const music = document.getElementById('bgMusic');
+        let taps = 0;
+        let isTyping = false;
+        let wrongAttempts = 0;
+
+        // Trail Effect
+        document.addEventListener('mousemove', (e) => {
+            const trail = document.createElement('div');
+            trail.className = 'trail';
+            trail.style.left = e.clientX + 'px';
+            trail.style.top = e.clientY + 'px';
+            trail.style.background = ['#ff0055', '#ff8fab', '#ffd700'][Math.floor(Math.random()*3)];
+            document.body.appendChild(trail);
+            setTimeout(() => { trail.style.opacity = '0'; setTimeout(() => trail.remove(), 500); }, 50);
+        });
+
+        const letters = {
+            1: { title: "Tentang Kita", text: "Sayangku, setiap detik yang kita lalui bersama bukan sekadar waktu yang berlalu, tapi memori paling berharga untuk abang simpan dalam hati. Sayang abang ni umpama pelangi selepas hujan, anugerah yang hadir buat abang  bukan sahaja menceriakan hari-hari abang, malah memberi warna baru pada dunia abang.  ❤️" },
+            2: { title: "Janji Abang", text: "Sayangku, abang berjanji akan sentiasa berdiri teguh di sisi yayang abang ni. Abang ni kan menjadi raja pertama yang meraikan yayang dengan penuh kasih sayang, dan batman yayang yang sentiasa melindungi yayang. Sayang bukan sekadar manja abang, tetapi selamanya ratu yang bertahta dengan indah di takhta hati abang! MUAH DOOH 🌹" },
+            3: { title: "Impian Kita", text: "Abang impikan masa depan di mana kita sentiasa bersama, membina kebahagiaan hingga ke syurga dengan adanye mini version of sayang sebab abang kan daddy girl. ✨" },
+            4: { title: "Sudut Hati Abang", text: "Terima kasih kerana menjadi insan yang paling sabar melayan kerenah abang dan abang mintak maaf sebab selama ni abang kecewakan sayang then buat sayang sedih:( Mintak Maaf Sayangku. I love you more than words can say. 💖" }
+        };
+
+        window.onload = () => {
+            setTimeout(() => {
+                document.getElementById('loader').style.opacity = '0';
+                setTimeout(() => {
+                    document.getElementById('loader').style.visibility = 'hidden';
+                    document.getElementById('content').style.opacity = '1';
+                    createParticles();
+                }, 1000);
+            }, 2500);
+        };
+
+        function startExperience() {
+            const input = document.getElementById('userName').value.trim().toLowerCase();
+            const correct = "yayang sayang abang";
+            if (input === correct) {
+                document.querySelectorAll('.shaf-name').forEach(el => el.innerText = "Yayang");
+                document.getElementById('step-1').style.display = 'none';
+                document.getElementById('step-2').style.display = 'block';
+                music.play().catch(() => {});
+            } else { showErrorInterface(); }
+        }
+
+        function showErrorInterface() {
+            wrongAttempts++;
+            const overlay = document.getElementById('error-overlay');
+            overlay.style.display = 'flex';
+            const eEmoji = document.getElementById('error-emoji');
+            const eMsg = document.getElementById('error-msg');
+            if (wrongAttempts === 1) { eEmoji.innerText = "😤"; eMsg.innerText = "Ish sayang ni, salah la tu... Cuba lagi yayang!"; }
+            else if (wrongAttempts < 3) { eEmoji.innerText = "🙄"; eMsg.innerText = "Masukkan betul betul la sayang. Focus please!"; }
+            else { eEmoji.innerText = "🥺💔"; eMsg.innerText = "Paiti tak sayang abang la tu... Nak MAJOK LAAA!"; }
+        }
+
+        function closeError() { document.getElementById('error-overlay').style.display = 'none'; document.getElementById('userName').value = ""; }
+
+        function tapGift(e) {
+            taps++;
+            const gift = document.getElementById('gift');
+            const bar = document.getElementById('bar');
+            bar.style.width = (taps / 5) * 100 + '%';
+            document.getElementById('counter').innerText = taps + ' / 5';
+            gift.style.transform = `scale(${1 + (taps * 0.1)}) rotate(${taps % 2 === 0 ? '10deg' : '-10deg'})`;
+            for (let i = 0; i < 6; i++) { createPopHeart(e); }
+            if(taps >= 5) {
+                gift.innerText = '💝';
+                setTimeout(() => {
+                    document.getElementById('step-2').style.display = 'none';
+                    document.getElementById('step-3').style.display = 'block';
+                    confettiExplosion();
+                }, 600);
+            }
+        }
+
+        function createPopHeart(e) {
+            const hearts = ['❤️', '💖', '💗', '💓', '💕'];
+            const heart = document.createElement('div');
+            heart.className = 'heart-pop';
+            heart.innerText = hearts[Math.floor(Math.random() * hearts.length)];
+            heart.style.left = e.clientX + 'px';
+            heart.style.top = e.clientY + 'px';
+            document.body.appendChild(heart);
+            setTimeout(() => { heart.style.opacity = '0'; }, 10);
+            setTimeout(() => heart.remove(), 1000);
+        }
+
+        function openLetter(id) {
+            if(isTyping) return;
+            document.getElementById('step-3').style.display = 'none';
+            document.getElementById('letter-display').style.display = 'block';
+            const letter = letters[id];
+            document.getElementById('letter-title').innerText = letter.title;
+            let i = 0; isTyping = true;
+            const element = document.getElementById('typing');
+            element.innerHTML = "";
+            function type() {
+                if (i < letter.text.length) {
+                    element.innerHTML += letter.text.charAt(i); i++;
+                    setTimeout(type, 50);
+                } else { isTyping = false; }
+            }
+            type();
+        }
+
+        function backToMailbox() {
+            if(isTyping) return;
+            document.getElementById('letter-display').style.display = 'none';
+            document.getElementById('step-3').style.display = 'block';
+        }
+
+        function createParticles() {
+            for(let i=0; i<15; i++) {
+                const p = document.createElement('div');
+                p.innerHTML = '🌸'; p.style.position = 'absolute';
+                p.style.left = Math.random() * 100 + 'vw'; p.style.top = '-20px';
+                p.style.animation = `fall ${Math.random()*5+5}s linear infinite`;
+                document.body.appendChild(p);
+            }
+        }
+
+        function confettiExplosion() {
+            for(let i=0; i<30; i++) {
+                const p = document.createElement('div');
+                p.innerHTML = '💖'; p.style.position = 'absolute'; p.style.left = '50%'; p.style.top = '50%';
+                document.body.appendChild(p);
+                const angle = Math.random() * Math.PI * 2;
+                const dist = Math.random() * 300 + 100;
+                setTimeout(() => {
+                    p.style.transform = `translate(${Math.cos(angle)*dist}px, ${Math.sin(angle)*dist}px) scale(0)`;
+                    p.style.opacity = '0';
+                    setTimeout(() => p.remove(), 2000);
+                }, 50);
+            }
+        }
+    </script>
+</body>
+</html>
